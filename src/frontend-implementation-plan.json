@@ -1,0 +1,135 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Veo Video Studio - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Create video type selection interface with five options: song, lyrical video, music video, talk shows, reality TV shows",
+      "acceptanceCriteria": [
+        "UI displays all five video type options clearly",
+        "User can select exactly one video type before generation",
+        "Selected video type is visually indicated",
+        "Selection state is passed to backend for video generation"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/VideoTypeSelector.tsx",
+          "operation": "create",
+          "description": "Create a video type selector component that displays five radio button options (song, lyrical video, music video, talk shows, reality TV shows) with clear visual indication of the selected type. Component should accept onChange handler to update parent state and use warm, creative color scheme for selection highlighting."
+        },
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "create",
+          "description": "Create the main home page that integrates the VideoTypeSelector component, manages video type selection state, and coordinates the video generation workflow. Include the hero section with the generated background image from frontend/public/assets/generated/hero-bg.dim_1920x1080.png."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement frontend video generation flow that triggers backend video generation and displays the result",
+      "acceptanceCriteria": [
+        "User can trigger video generation after selecting type",
+        "Generated video is returned and displayed to user",
+        "Loading state shown during generation"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useVideoGeneration.ts",
+          "operation": "create",
+          "description": "Create a custom hook that calls backend.generateVideo() with the API key and selected video type, manages loading state, handles errors, and returns the generated video URL or data. Use the backend interface method generateVideo(apiKey: string, videoType: string): Promise<string>."
+        },
+        {
+          "path": "frontend/src/components/VideoPlayer.tsx",
+          "operation": "create",
+          "description": "Create a video player component that displays the generated video using standard HTML5 video element. Show loading spinner during generation and handle error states gracefully."
+        },
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "modify",
+          "description": "Integrate useVideoGeneration hook and VideoPlayer component. Add generate button that triggers video generation when a video type is selected. Display loading state during generation and show VideoPlayer with result when complete."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add download button that saves generated video to user's device",
+      "acceptanceCriteria": [
+        "Download button is visible after video generation completes",
+        "Clicking download triggers browser download of video file",
+        "Downloaded video file is properly formatted and playable",
+        "Download button is disabled or hidden when no video is available"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/VideoActions.tsx",
+          "operation": "create",
+          "description": "Create a component with download button that uses browser download API to save the generated video. Button should be disabled when no video is available and styled with warm, creative colors matching the theme."
+        },
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "modify",
+          "description": "Integrate VideoActions component below the VideoPlayer, passing the generated video data/URL and ensuring the download button is only enabled when a video has been successfully generated."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement frontend functionality to publish generated videos to YouTube",
+      "acceptanceCriteria": [
+        "User can authorize YouTube channel access",
+        "Publish button available after video generation",
+        "User receives confirmation of successful publish"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useYouTubeAuth.tsx",
+          "operation": "create",
+          "description": "Create a hook that manages YouTube OAuth flow, stores authorization state, and provides methods to check if user is authenticated with YouTube."
+        },
+        {
+          "path": "frontend/src/components/YouTubePublisher.tsx",
+          "operation": "create",
+          "description": "Create a component with YouTube publish button that triggers authentication flow if needed, then calls backend.publishToYouTube() with video data. Show confirmation message on successful publish. Use the backend interface method publishToYouTube(apiKey: string, videoId: string, videoTitle: string, description: string): Promise<string>."
+        },
+        {
+          "path": "frontend/src/components/VideoActions.tsx",
+          "operation": "modify",
+          "description": "Integrate YouTubePublisher component alongside the download button, ensuring it's only enabled when a video has been generated."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Design cohesive visual theme with warm, creative colors, modern typography, and professional studio-style layout",
+      "acceptanceCriteria": [
+        "Color palette uses warm, creative tones consistently throughout the app",
+        "Typography is modern and readable",
+        "Layout emphasizes the generation workflow with clear visual hierarchy",
+        "Overall design conveys a professional creative studio aesthetic"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles with warm, creative color palette (oranges, yellows, reds, earth tones) avoiding blue and purple. Set modern typography using clean sans-serif fonts. Define CSS custom properties for consistent color usage throughout the app."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with warm color palette (amber, orange, red, yellow, stone tones), custom spacing for studio-style layout, and modern typography settings. Configure colors to emphasize the video generation workflow with clear visual hierarchy."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a layout component that provides consistent studio-style structure with header containing the logo from frontend/public/assets/generated/logo-icon.dim_256x256.png, main content area emphasizing the workflow, and footer. Use warm color scheme and modern typography throughout."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap the application with the Layout component and set up routing to the Home page, ensuring consistent theme application across the app."
+        }
+      ]
+    }
+  ]
+}

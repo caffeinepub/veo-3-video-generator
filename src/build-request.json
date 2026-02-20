@@ -1,0 +1,138 @@
+{
+  "kind": "build_request",
+  "title": "Create Veo 3 video generator with multiple video types and download/publish features",
+  "projectName": "Veo Video Studio",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Integrate Gemini API with key 'keyAIzaSyAZ2P4EYtkIwIkTWxYb5Rsm9xa1gZb2GNA' to generate Veo 3 videos in the backend",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "using the Gemini API 'keyAIzaSyAZ2P4EYtkIwIkTWxYb5Rsm9xa1gZb2GNA'"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend successfully calls Gemini API with provided key",
+        "API responses containing video data are properly handled",
+        "Error handling implemented for API failures"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create a video type selection interface allowing users to choose from: song, lyrical video, music video, talk shows, or reality TV shows",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "allow users to choose what of video do they want to make a song, lyrical video, music video or generate videos or talk shows or reality TV shows"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI displays all five video type options clearly",
+        "User can select exactly one video type before generation",
+        "Selected video type is visually indicated",
+        "Selection state is passed to backend for video generation"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement video generation flow that accepts the selected video type and returns a generated video",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Veo 3 video Generator app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can trigger video generation after selecting type",
+        "Backend processes generation request with selected video type",
+        "Generated video is returned and displayed to user",
+        "Loading state shown during generation"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add a download button that saves the generated video to the user's device",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "the user of this application can click the download button to save it to their device"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Download button is visible after video generation completes",
+        "Clicking download triggers browser download of video file",
+        "Downloaded video file is properly formatted and playable",
+        "Download button is disabled or hidden when no video is available"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement functionality to publish generated videos directly to the user's YouTube channel",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "publish it on their YouTube channel"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can authorize YouTube channel access",
+        "Publish button available after video generation",
+        "Video successfully uploads to user's YouTube channel",
+        "User receives confirmation of successful publish"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Design a cohesive visual theme with warm, creative colors (avoiding blue and purple), modern typography, and a professional studio-style layout that emphasizes the video generation workflow",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color palette uses warm, creative tones consistently throughout the app",
+        "Typography is modern and readable",
+        "Layout emphasizes the generation workflow with clear visual hierarchy",
+        "Overall design conveys a professional creative studio aesthetic"
+      ]
+    }
+  ],
+  "constraints": [
+    "Must use the exact Gemini API key provided: keyAIzaSyAZ2P4EYtkIwIkTWxYb5Rsm9xa1gZb2GNA",
+    "Video type selection must include all five specified types: song, lyrical video, music video, talk shows, reality TV shows",
+    "Must use single-actor Motoko backend architecture",
+    "Cannot modify frontend immutable paths (useInternetIdentity, useActor, main.tsx, ui components)"
+  ],
+  "nonGoals": [
+    "Video editing or post-processing features",
+    "Multiple video generation queue or batch processing",
+    "Social media publishing beyond YouTube",
+    "Video preview or playback controls beyond basic display",
+    "User video library or history management"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Hero background with creative studio aesthetic featuring abstract video production elements in warm tones (hero-bg.dim_1920x1080.png)",
+      "Logo icon representing video generation with a modern, minimalist style (logo-icon.dim_256x256.png)"
+    ],
+    "edits": []
+  }
+}

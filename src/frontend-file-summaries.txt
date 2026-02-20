@@ -1,0 +1,14 @@
+{
+  "frontend/src/App.tsx": "Main application component that sets up TanStack Router with root layout and home page route.",
+  "frontend/src/components/Layout.tsx": "Layout wrapper component with header (logo and branding), main content outlet, and footer with attribution.",
+  "frontend/src/pages/Home.tsx": "Home page featuring hero section with background image, video type selector, generation button, video player, and action buttons for download and YouTube publishing.",
+  "frontend/src/components/VideoTypeSelector.tsx": "Radio group component displaying five video type options (song, lyrical video, music video, talk shows, reality TV) with icons and descriptions.",
+  "frontend/src/components/VideoPlayer.tsx": "Video player component that displays loading state during generation and shows the API response when complete.",
+  "frontend/src/components/VideoActions.tsx": "Action buttons container with download functionality and YouTube publisher dialog trigger.",
+  "frontend/src/components/YouTubePublisher.tsx": "Dialog component for YouTube publishing with form inputs for video title and description, handles publish flow with loading and success states.",
+  "frontend/src/hooks/useQueries.ts": "Base React Query hook setup file for managing backend queries and mutations.",
+  "frontend/src/hooks/useVideoGeneration.ts": "Custom hook that manages video generation state, calls backend generateVideo method with API key and selected video type.",
+  "frontend/src/hooks/useYouTubePublish.ts": "Custom hook that handles YouTube publishing flow, calls backend publishToYouTube method with video metadata.",
+  "frontend/src/index.css": "Global styles with warm-toned OKLCH color system (oranges, earth tones) for both light and dark modes, avoiding blue and purple.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with warm color palette, Inter font family, custom border radii, and warm-toned shadows."
+}

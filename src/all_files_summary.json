@@ -1,0 +1,23 @@
+{
+  "backend/main.mo": "Motoko actor that provides HTTP outcall functions to generate videos via Gemini API and publish them to YouTube, including a transform function for outcall responses.",
+  "feature_evidence.json": "Feature evidence report documenting five implemented features: video type selection, video generation flow, download functionality, YouTube publishing, and warm-toned UI design.",
+  "frontend-file-summaries.txt": "JSON-formatted summaries of all frontend files describing components, pages, hooks, and styling for the video generation application.",
+  "frontend/index.css": "Tailwind CSS configuration with custom OKLCH color variables for light and dark modes using warm, neutral tones (avoiding blue and purple).",
+  "frontend/index.html": "HTML entry point for the Veo 3 Video Generator application with root div and module script reference.",
+  "frontend/src/App.tsx": "Root application component that configures TanStack Router with a root layout route and home page index route.",
+  "frontend/src/components/Layout.tsx": "Main layout component with sticky header (logo, branding, Film icon), content outlet, and footer with copyright and Caffeine.ai attribution.",
+  "frontend/src/components/VideoActions.tsx": "Component providing download button for generated video data and YouTube publisher dialog trigger with loading states.",
+  "frontend/src/components/VideoPlayer.tsx": "Video player component that shows loading spinner during generation and displays API response text in a scrollable container when complete.",
+  "frontend/src/components/VideoTypeSelector.tsx": "Radio group component with five video type options (song, lyrical video, music video, talk show, reality TV) featuring icons, labels, and descriptions.",
+  "frontend/src/components/YouTubePublisher.tsx": "Dialog component for YouTube publishing with form inputs for title and description, handles publish flow with loading, success, and error states.",
+  "frontend/src/hooks/useActor.ts": "React hook that manages the backend actor instance using React Query, creating authenticated or anonymous actors based on Internet Identity state and invalidating dependent queries when the actor changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides Internet Identity authentication context and hooks for login/logout functionality, managing identity state and delegation validation with configurable AuthClient options.",
+  "frontend/src/hooks/useQueries.ts": "Wrapper hook that exports the actor, loading state, and query client from useActor for centralized backend query management.",
+  "frontend/src/hooks/useVideoGeneration.ts": "Hook that calls the backend actor's generateVideo method with a hardcoded API key and video type, managing loading, success, and error states for video generation.",
+  "frontend/src/hooks/useYouTubePublish.ts": "Hook that calls the backend actor's publishToYouTube method with a hardcoded API key, video ID, title, and description, managing publishing state and errors.",
+  "frontend/src/index.css": "Tailwind CSS configuration with custom CSS variables defining a warm-toned color palette for light and dark modes using OKLCH color space.",
+  "frontend/src/main.tsx": "Application entry point that sets up React Query and Internet Identity providers, then renders the App component.",
+  "frontend/src/pages/Home.tsx": "Main page component featuring a hero section, video type selector, generation button, video player, and action buttons for downloading/publishing generated videos.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the default theme with custom OKLCH-based color system, typography, container queries, animations, and warm-toned shadows.",
+  "project_state.json": "Project metadata tracking the Veo 3 video generator app's features, requirements, architecture notes, and pending feature requests for Gemini API integration and YouTube publishing."
+}
